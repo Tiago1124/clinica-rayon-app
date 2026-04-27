@@ -19,7 +19,7 @@ export function HomeClient({
 
   return (
     <AppShell>
-      <section className="grid gap-6 lg:grid-cols-[320px_minmax(0,1fr)]">
+      <section className="grid gap-6 xl:grid-cols-[300px_minmax(0,1fr)]">
         <div className="order-2 lg:order-1">
           <AuthCard
             profile={profile}
@@ -28,7 +28,7 @@ export function HomeClient({
           />
         </div>
 
-        <div className="order-1 lg:order-2">
+        <div className="order-1 lg:order-2 min-w-0">
           {!profile ? (
             <div className="panel rounded-[30px] p-8 sm:p-10">
               <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[color:var(--muted)]">

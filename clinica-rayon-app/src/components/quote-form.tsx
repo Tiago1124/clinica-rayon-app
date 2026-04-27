@@ -1,6 +1,5 @@
 "use client";
 
-import { jsPDF } from "jspdf";
 import { useMemo, useState, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { QuoteDetailsSheet } from "@/components/quote-details-sheet";
@@ -15,6 +14,7 @@ import {
   recalculateQuoteTotals,
   summarizeSelectedItems,
 } from "@/lib/quote-utils";
+import { generateQuotePdf } from "@/lib/quote-pdf";
 import { formatCurrency } from "@/lib/utils";
 import type { QuoteAddon, QuoteRecord, QuoteSectionItem, UserProfile } from "@/lib/types";
 
@@ -131,114 +131,12 @@ export function QuoteForm({
     router.refresh();
   };
 
-  const downloadPdf = () => {
-    const pdf = new jsPDF({ unit: "pt", format: "a4" });
-    const margin = 42;
-    let y = 50;
-
-    const addLine = (label: string, value: string) => {
-      pdf.setFont("helvetica", "bold");
-      pdf.text(label, margin, y);
-      pdf.setFont("helvetica", "normal");
-      pdf.text(value || "-", margin + 110, y);
-      y += 18;
-    };
-
-    pdf.setFillColor(32, 21, 13);
-    pdf.rect(0, 0, 595, 78, "F");
-    pdf.setTextColor(255, 255, 255);
-    pdf.setFont("helvetica", "bold");
-    pdf.setFontSize(20);
-    pdf.text("Clinica del Rayon - Cotizacion", margin, 48);
-    pdf.setFontSize(10);
-    pdf.text(`Generada por ${profile.fullName}`, margin, 64);
-
-    pdf.setTextColor(32, 21, 13);
-    pdf.setFontSize(11);
-    y = 108;
-    addLine("Cliente", quote.clientName);
-    addLine("Documento", quote.document);
-    addLine("Celular", quote.phone);
-    addLine("Correo", quote.email ?? "");
-    addLine("Vehiculo", quote.vehicle);
-    addLine("Placa", quote.plate);
-    addLine("Color", quote.color);
-    addLine("Canal", quote.source);
-    addLine("Pago", quote.paymentMethod);
-    addLine("Entrega", `${quote.promisedDays} dias`);
-
-    y += 10;
-    pdf.setFont("helvetica", "bold");
-    pdf.text("Piezas cotizadas", margin, y);
-    y += 20;
-
-    selectedItems.forEach((item) => {
-      if (y > 730) {
-        pdf.addPage();
-        y = 50;
-      }
-      pdf.setFont("helvetica", "bold");
-      pdf.text(`${item.label} - ${item.side}`, margin, y);
-      y += 14;
-      pdf.setFont("helvetica", "normal");
-      pdf.text(
-        `Proceso: ${item.process} | Lamina: ${formatCurrency(item.sheetMetal)} | Pintura: ${formatCurrency(item.paint)} | Total: ${formatCurrency(item.total)}`,
-        margin,
-        y,
-      );
-      y += 18;
-    });
-
-    y += 10;
-    pdf.setFont("helvetica", "bold");
-    pdf.text("Autodetailing", margin, y);
-    y += 20;
-
-    if (activeAddons.length === 0) {
-      pdf.setFont("helvetica", "normal");
-      pdf.text("Sin adicionales registrados.", margin, y);
-      y += 18;
-    } else {
-      activeAddons.forEach((addon) => {
-        if (y > 730) {
-          pdf.addPage();
-          y = 50;
-        }
-        pdf.setFont("helvetica", "bold");
-        pdf.text(`${addon.label}: ${formatCurrency(addon.price)}`, margin, y);
-        y += 14;
-        pdf.setFont("helvetica", "normal");
-        pdf.text(addon.note || "-", margin, y);
-        y += 18;
-      });
-    }
-
-    if (quote.observations?.trim()) {
-      y += 10;
-      pdf.setFont("helvetica", "bold");
-      pdf.text("Observaciones", margin, y);
-      y += 18;
-      pdf.setFont("helvetica", "normal");
-      const observationLines = pdf.splitTextToSize(quote.observations, 510);
-      pdf.text(observationLines, margin, y);
-      y += observationLines.length * 14;
-    }
-
-    y += 18;
-    pdf.setDrawColor(183, 121, 31);
-    pdf.line(margin, y, 550, y);
-    y += 24;
-    pdf.setFont("helvetica", "bold");
-    pdf.setFontSize(16);
-    pdf.text(`Total cotizado: ${formatCurrency(quote.total)}`, margin, y);
-
-    pdf.save(`cotizacion-${quote.plate || "sin-placa"}.pdf`);
-  };
+  const downloadPdf = () => generateQuotePdf(quote, profile.fullName);
 
   return (
     <>
       <section className="grid gap-4">
-        <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_340px]">
+        <div className="grid gap-4 2xl:grid-cols-[minmax(0,1fr)_360px]">
           <div className="grid gap-4">
             <div className="panel rounded-[28px] p-5 sm:p-6">
               <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
@@ -486,8 +384,8 @@ export function QuoteForm({
             </section>
           </div>
 
-          <aside className="grid gap-4 xl:sticky xl:top-6 xl:self-start">
-            <section className="panel hidden rounded-[28px] bg-[color:var(--foreground)] p-5 text-white xl:block">
+          <aside className="grid gap-4 2xl:sticky 2xl:top-6 2xl:self-start">
+            <section className="panel rounded-[28px] bg-[color:var(--foreground)] p-5 text-white">
               <ClosingSummary
                 quote={quote}
                 selectedItemsCount={selectedItems.length}
@@ -547,7 +445,11 @@ export function QuoteForm({
       </section>
 
       {selectedQuote ? (
-        <QuoteDetailsSheet quote={selectedQuote} onClose={() => setSelectedQuote(null)} />
+        <QuoteDetailsSheet
+          quote={selectedQuote}
+          generatedBy={profile.fullName}
+          onClose={() => setSelectedQuote(null)}
+        />
       ) : null}
     </>
   );

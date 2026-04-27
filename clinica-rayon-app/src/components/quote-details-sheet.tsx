@@ -1,13 +1,16 @@
 "use client";
 
+import { generateQuotePdf } from "@/lib/quote-pdf";
 import { formatCurrency } from "@/lib/utils";
 import type { QuoteRecord } from "@/lib/types";
 
 export function QuoteDetailsSheet({
   quote,
+  generatedBy,
   onClose,
 }: {
   quote: QuoteRecord;
+  generatedBy: string;
   onClose: () => void;
 }) {
   const activeAddons = quote.addons.filter(
@@ -36,6 +39,16 @@ export function QuoteDetailsSheet({
             className="rounded-full border border-[color:var(--card-border)] px-4 py-2 text-sm font-semibold"
           >
             Cerrar
+          </button>
+        </div>
+
+        <div className="mt-4 flex justify-end">
+          <button
+            type="button"
+            onClick={() => generateQuotePdf(quote, generatedBy)}
+            className="rounded-2xl bg-[color:var(--foreground)] px-4 py-3 text-sm font-semibold text-white"
+          >
+            Descargar PDF
           </button>
         </div>
 

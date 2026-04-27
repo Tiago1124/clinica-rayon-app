@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 
 export function AppShell({ children }: { children: ReactNode }) {
   return (
-    <main className="mx-auto flex min-h-screen w-full max-w-7xl flex-col px-4 py-4 sm:px-6 sm:py-6 lg:px-8">
+    <main className="mx-auto flex min-h-screen w-full max-w-[1600px] flex-col px-4 py-4 sm:px-6 sm:py-6 lg:px-8">
       <section className="panel fine-grid overflow-hidden rounded-[28px]">
         <div className="border-b border-[color:var(--card-border)] px-5 py-5 sm:px-8 sm:py-6">
           <span className="inline-flex w-fit rounded-full bg-[color:var(--brand-soft)] px-3 py-1 text-xs font-semibold uppercase tracking-[0.24em] text-[color:var(--brand-deep)]">

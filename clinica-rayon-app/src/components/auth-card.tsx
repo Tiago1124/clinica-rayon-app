@@ -43,7 +43,7 @@ export function AuthCard({ profile, onSignedIn, onSignedOut }: AuthCardProps) {
   };
 
   return (
-    <aside className="panel rounded-[30px] p-5 sm:p-6">
+    <aside className="panel rounded-[30px] p-5 sm:p-6 xl:sticky xl:top-6 xl:self-start">
       <div className="flex items-center justify-between">
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[color:var(--muted)]">

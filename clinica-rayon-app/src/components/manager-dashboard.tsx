@@ -138,7 +138,11 @@ export function ManagerDashboard({ quotes }: { quotes: QuoteRecord[] }) {
       </section>
 
       {selectedQuote ? (
-        <QuoteDetailsSheet quote={selectedQuote} onClose={() => setSelectedQuote(null)} />
+        <QuoteDetailsSheet
+          quote={selectedQuote}
+          generatedBy={selectedQuote.advisor}
+          onClose={() => setSelectedQuote(null)}
+        />
       ) : null}
     </>
   );
