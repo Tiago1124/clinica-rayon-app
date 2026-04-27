@@ -20,34 +20,34 @@ export function HomeClient({
   return (
     <AppShell>
       <section className="grid gap-6 lg:grid-cols-[320px_minmax(0,1fr)]">
-        <AuthCard
-          profile={profile}
-          onSignedIn={() => router.refresh()}
-          onSignedOut={() => router.refresh()}
-        />
-
-        {!profile ? (
-          <div className="panel rounded-[30px] p-8 sm:p-10">
-            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[color:var(--muted)]">
-              Acceso requerido
-            </p>
-            <h2 className="section-title mt-3 text-3xl font-bold">
-              Inicia sesion para continuar
-            </h2>
-            <p className="mt-3 max-w-2xl text-sm leading-7 text-[color:var(--muted)]">
-              El sistema toma tu rol desde la tabla `profiles` y te muestra el modulo
-              correspondiente.
-            </p>
-          </div>
-        ) : profile.role === "gerente" ? (
-          <ManagerDashboard quotes={initialQuotes} />
-        ) : (
-          <QuoteForm
-            key={profile.id}
+        <div className="order-2 lg:order-1">
+          <AuthCard
             profile={profile}
-            recentQuotes={initialQuotes}
+            onSignedIn={() => router.refresh()}
+            onSignedOut={() => router.refresh()}
           />
-        )}
+        </div>
+
+        <div className="order-1 lg:order-2">
+          {!profile ? (
+            <div className="panel rounded-[30px] p-8 sm:p-10">
+              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[color:var(--muted)]">
+                Acceso requerido
+              </p>
+              <h2 className="section-title mt-3 text-3xl font-bold">
+                Inicia sesion para continuar
+              </h2>
+              <p className="mt-3 max-w-2xl text-sm leading-7 text-[color:var(--muted)]">
+                El sistema toma tu rol desde la tabla `profiles` y te muestra el modulo
+                correspondiente.
+              </p>
+            </div>
+          ) : profile.role === "gerente" ? (
+            <ManagerDashboard quotes={initialQuotes} />
+          ) : (
+            <QuoteForm key={profile.id} profile={profile} recentQuotes={initialQuotes} />
+          )}
+        </div>
       </section>
     </AppShell>
   );

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { createSupabaseBrowserClient } from "@/lib/supabase/browser";
-import type { QuoteRole, UserProfile } from "@/lib/types";
+import type { UserProfile } from "@/lib/types";
 
 type AuthCardProps = {
   profile: UserProfile | null;
@@ -10,26 +10,11 @@ type AuthCardProps = {
   onSignedOut: () => void;
 };
 
-const roleCopy: Record<QuoteRole, { title: string; summary: string }> = {
-  asesor: {
-    title: "Asesor de servicio",
-    summary:
-      "Cotiza desde recepcion, agrega piezas, observaciones y entrega un valor claro al cliente.",
-  },
-  gerente: {
-    title: "Gerente",
-    summary:
-      "Visualiza productividad, ticket promedio, conversion y rendimiento del equipo.",
-  },
-};
-
 export function AuthCard({ profile, onSignedIn, onSignedOut }: AuthCardProps) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
-
-  const activeCopy = profile ? roleCopy[profile.role] : roleCopy.asesor;
 
   const handleSignIn = async () => {
     setLoading(true);
@@ -62,36 +47,13 @@ export function AuthCard({ profile, onSignedIn, onSignedOut }: AuthCardProps) {
       <div className="flex items-center justify-between">
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[color:var(--muted)]">
-            Acceso
+            Sesion
           </p>
-          <h2 className="section-title mt-2 text-2xl font-bold">Ingreso al sistema</h2>
+          <h2 className="section-title mt-2 text-2xl font-bold">Cuenta activa</h2>
         </div>
         <span className="rounded-full bg-[color:var(--surface-strong)] px-3 py-1 text-xs font-semibold text-[color:var(--brand-deep)]">
-          {profile ? `Rol: ${profile.role}` : "Sin sesion"}
+          {profile ? "Activa" : "Sin sesion"}
         </span>
-      </div>
-
-      <div className="mt-6 grid gap-3">
-        {(["asesor", "gerente"] as QuoteRole[]).map((role) => {
-          const active = profile?.role === role;
-          const copy = roleCopy[role];
-
-          return (
-            <div
-              key={role}
-              className={`rounded-[24px] border p-4 ${
-                active
-                  ? "border-[color:var(--brand)] bg-[color:var(--surface-strong)]"
-                  : "border-[color:var(--card-border)] bg-white/75"
-              }`}
-            >
-              <p className="font-semibold">{copy.title}</p>
-              <p className="mt-2 text-sm leading-6 text-[color:var(--muted)]">
-                {copy.summary}
-              </p>
-            </div>
-          );
-        })}
       </div>
 
       <div className="mt-6 rounded-[26px] bg-[color:var(--foreground)] p-5 text-[color:var(--surface)]">
@@ -103,9 +65,6 @@ export function AuthCard({ profile, onSignedIn, onSignedOut }: AuthCardProps) {
             <p className="mt-2 font-semibold">{profile.fullName}</p>
             <p className="mt-1 text-sm text-white/70">
               {profile.email ?? "Sin correo"} | {profile.branchName}
-            </p>
-            <p className="mt-3 text-sm leading-6 text-white/80">
-              {activeCopy.summary}
             </p>
             <button
               type="button"
@@ -147,17 +106,6 @@ export function AuthCard({ profile, onSignedIn, onSignedOut }: AuthCardProps) {
           </>
         )}
       </div>
-
-      <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
-        <MiniNote
-          label="Asesor"
-          text="Nueva cotizacion, historial rapido, servicios adicionales y cierre comercial."
-        />
-        <MiniNote
-          label="Gerente"
-          text="Dashboard consolidado, desempeno por asesor y actividad reciente."
-        />
-      </div>
     </aside>
   );
 }
@@ -186,16 +134,5 @@ function AuthField({
         placeholder={placeholder}
       />
     </label>
-  );
-}
-
-function MiniNote({ label, text }: { label: string; text: string }) {
-  return (
-    <div className="rounded-2xl border border-[color:var(--card-border)] bg-white/65 p-4">
-      <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[color:var(--muted)]">
-        {label}
-      </p>
-      <p className="mt-2 text-sm leading-6 text-[color:var(--foreground)]">{text}</p>
-    </div>
   );
 }

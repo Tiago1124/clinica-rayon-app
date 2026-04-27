@@ -49,7 +49,11 @@ export const defaultQuote: QuoteRecord = {
   observations: "Rayon en puerta delantera derecha y golpe leve en bomper delantero.",
   addons: [
     { id: "addon-1", label: "Cristalizado", price: 180000, note: "Acabado final de brillo" },
-    { id: "addon-2", label: "Lavado premium", price: 95000, note: "Entrega con presentacion completa" },
+    { id: "addon-2", label: "Tungsten", price: 0, note: "" },
+    { id: "addon-3", label: "Completo", price: 0, note: "" },
+    { id: "addon-4", label: "Cojineria", price: 0, note: "" },
+    { id: "addon-5", label: "Dents", price: 0, note: "" },
+    { id: "addon-6", label: "Otros", price: 95000, note: "Entrega con presentacion completa" },
   ],
   items: [
     {
@@ -99,7 +103,14 @@ export const sampleQuotes: QuoteRecord[] = [
     progress: 52,
     promisedDays: 2,
     observations: "Cliente solicita entrega rapida antes del viernes.",
-    addons: [{ id: "addon-3", label: "Cojineria", price: 130000, note: "Limpieza y restauracion" }],
+    addons: [
+      { id: "addon-1", label: "Cristalizado", price: 0, note: "" },
+      { id: "addon-2", label: "Tungsten", price: 0, note: "" },
+      { id: "addon-3", label: "Completo", price: 0, note: "" },
+      { id: "addon-4", label: "Cojineria", price: 130000, note: "Limpieza y restauracion" },
+      { id: "addon-5", label: "Dents", price: 0, note: "" },
+      { id: "addon-6", label: "Otros", price: 0, note: "" },
+    ],
   },
   {
     ...defaultQuote,
@@ -114,8 +125,12 @@ export const sampleQuotes: QuoteRecord[] = [
     promisedDays: 4,
     observations: "Se requiere igualacion de tono en costado derecho.",
     addons: [
-      { id: "addon-4", label: "Tungsten", price: 240000, note: "Proteccion adicional de pintura" },
+      { id: "addon-1", label: "Cristalizado", price: 0, note: "" },
+      { id: "addon-2", label: "Tungsten", price: 240000, note: "Proteccion adicional de pintura" },
+      { id: "addon-3", label: "Completo", price: 0, note: "" },
+      { id: "addon-4", label: "Cojineria", price: 0, note: "" },
       { id: "addon-5", label: "Dents", price: 120000, note: "Correccion de pequenos golpes" },
+      { id: "addon-6", label: "Otros", price: 0, note: "" },
     ],
   },
   {
@@ -130,7 +145,14 @@ export const sampleQuotes: QuoteRecord[] = [
     progress: 30,
     promisedDays: 1,
     observations: "Pendiente aprobacion por parte del cliente.",
-    addons: [{ id: "addon-6", label: "Lavado premium", price: 95000, note: "Entrega con presentacion completa" }],
+    addons: [
+      { id: "addon-1", label: "Cristalizado", price: 0, note: "" },
+      { id: "addon-2", label: "Tungsten", price: 0, note: "" },
+      { id: "addon-3", label: "Completo", price: 0, note: "" },
+      { id: "addon-4", label: "Cojineria", price: 0, note: "" },
+      { id: "addon-5", label: "Dents", price: 0, note: "" },
+      { id: "addon-6", label: "Otros", price: 95000, note: "Entrega con presentacion completa" },
+    ],
   },
 ];
 
@@ -153,7 +175,14 @@ export function createDraftQuote(profile: UserProfile): QuoteRecord {
     progress: 15,
     total: 0,
     observations: "",
-    addons: [],
+    addons: [
+      { id: "addon-1", label: "Cristalizado", price: 0, note: "" },
+      { id: "addon-2", label: "Tungsten", price: 0, note: "" },
+      { id: "addon-3", label: "Completo", price: 0, note: "" },
+      { id: "addon-4", label: "Cojineria", price: 0, note: "" },
+      { id: "addon-5", label: "Dents", price: 0, note: "" },
+      { id: "addon-6", label: "Otros", price: 0, note: "" },
+    ],
     items: vehiclePartsCatalog.map((part) => ({
       id: part.id,
       label: part.label,

@@ -80,9 +80,13 @@ export async function POST(request: Request) {
       }
     }
 
-    if (quote.addons.length > 0) {
+    const activeAddons = quote.addons.filter(
+      (addon) => addon.price > 0 || addon.note.trim() !== "",
+    );
+
+    if (activeAddons.length > 0) {
       const { error: addonsError } = await supabase.from("quote_addons").insert(
-        quote.addons.map((addon) => ({
+        activeAddons.map((addon) => ({
           quote_id: savedQuote.id,
           label: addon.label,
           price: addon.price,

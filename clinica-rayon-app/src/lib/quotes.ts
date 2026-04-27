@@ -101,7 +101,7 @@ export async function getQuotes(): Promise<QuoteRecord[]> {
       .limit(12);
 
     if (error) {
-      return sampleQuotes;
+      return [];
     }
 
     if (!data?.length) {
@@ -110,7 +110,7 @@ export async function getQuotes(): Promise<QuoteRecord[]> {
 
     return data.map(mapQuoteRow);
   } catch {
-    return sampleQuotes;
+    return [];
   }
 }
 
