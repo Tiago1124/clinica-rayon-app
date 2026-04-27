@@ -1,6 +1,7 @@
 export type QuoteRole = "asesor" | "gerente";
 
 export type QuoteAddon = {
+  id?: string;
   label: string;
   price: number;
   note: string;
@@ -30,6 +31,7 @@ export type UserProfile = {
 
 export type QuoteRecord = {
   id: string;
+  quoteNumber?: number;
   clientName: string;
   document: string;
   phone: string;
@@ -45,6 +47,7 @@ export type QuoteRecord = {
   status: QuoteStatus;
   progress: number;
   total: number;
+  observations?: string;
   addons: QuoteAddon[];
   items: QuoteSectionItem[];
 };

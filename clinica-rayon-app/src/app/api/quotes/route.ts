@@ -47,7 +47,7 @@ export async function POST(request: Request) {
         status: quote.status,
         progress: quote.progress,
         total_amount: quote.total,
-        observations: null,
+        observations: quote.observations ?? null,
       })
       .select("id, quote_number")
       .single<{ id: string; quote_number: number }>();
@@ -59,9 +59,11 @@ export async function POST(request: Request) {
       );
     }
 
-    if (quote.items.length > 0) {
+    const selectedItems = quote.items.filter((item) => item.selected);
+
+    if (selectedItems.length > 0) {
       const { error: itemsError } = await supabase.from("quote_items").insert(
-        quote.items.map((item) => ({
+        selectedItems.map((item) => ({
           quote_id: savedQuote.id,
           part_name: item.label,
           side: item.side,

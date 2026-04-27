@@ -21,6 +21,7 @@ type QuoteRow = {
   status: QuoteStatus;
   progress: number;
   total_amount: number;
+  observations: string | null;
   quote_items: QuoteItemRow[] | null;
   quote_addons: QuoteAddonRow[] | null;
 };
@@ -78,6 +79,7 @@ export async function getQuotes(): Promise<QuoteRecord[]> {
           status,
           progress,
           total_amount,
+          observations,
           quote_items (
             id,
             part_name,
@@ -98,8 +100,12 @@ export async function getQuotes(): Promise<QuoteRecord[]> {
       .order("created_at", { ascending: false })
       .limit(12);
 
-    if (error || !data?.length) {
+    if (error) {
       return sampleQuotes;
+    }
+
+    if (!data?.length) {
+      return [];
     }
 
     return data.map(mapQuoteRow);
@@ -124,12 +130,14 @@ function mapQuoteRow(row: QuoteRow): QuoteRecord {
   const addons: QuoteAddon[] =
     row.quote_addons?.map((addon) => ({
       label: addon.label,
+      id: addon.label,
       price: addon.price,
       note: addon.note,
     })) ?? [];
 
   return {
     id: row.id,
+    quoteNumber: row.quote_number,
     clientName: row.client_name,
     document: row.document_number,
     phone: row.phone,
@@ -145,6 +153,7 @@ function mapQuoteRow(row: QuoteRow): QuoteRecord {
     status: row.status,
     progress: row.progress,
     total: row.total_amount,
+    observations: row.observations ?? "",
     addons,
     items,
   };

@@ -14,12 +14,12 @@ const roleCopy: Record<QuoteRole, { title: string; summary: string }> = {
   asesor: {
     title: "Asesor de servicio",
     summary:
-      "Cotiza desde recepcion, agrega piezas, fotos, observaciones y entrega un valor claro al cliente.",
+      "Cotiza desde recepcion, agrega piezas, observaciones y entrega un valor claro al cliente.",
   },
   gerente: {
     title: "Gerente",
     summary:
-      "Visualiza productividad, ticket promedio, conversion, top servicios y rendimiento por asesor.",
+      "Visualiza productividad, ticket promedio, conversion y rendimiento del equipo.",
   },
 };
 
@@ -58,7 +58,7 @@ export function AuthCard({ profile, onSignedIn, onSignedOut }: AuthCardProps) {
   };
 
   return (
-    <aside className="panel rounded-[28px] p-5 sm:p-6">
+    <aside className="panel rounded-[30px] p-5 sm:p-6">
       <div className="flex items-center justify-between">
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[color:var(--muted)]">
@@ -79,10 +79,10 @@ export function AuthCard({ profile, onSignedIn, onSignedOut }: AuthCardProps) {
           return (
             <div
               key={role}
-              className={`rounded-[22px] border p-4 text-left transition ${
+              className={`rounded-[24px] border p-4 ${
                 active
                   ? "border-[color:var(--brand)] bg-[color:var(--surface-strong)]"
-                  : "border-[color:var(--card-border)] bg-white/70"
+                  : "border-[color:var(--card-border)] bg-white/75"
               }`}
             >
               <p className="font-semibold">{copy.title}</p>
@@ -94,7 +94,7 @@ export function AuthCard({ profile, onSignedIn, onSignedOut }: AuthCardProps) {
         })}
       </div>
 
-      <div className="mt-6 rounded-[24px] bg-[color:var(--foreground)] p-5 text-[color:var(--surface)]">
+      <div className="mt-6 rounded-[26px] bg-[color:var(--foreground)] p-5 text-[color:var(--surface)]">
         <p className="text-xs uppercase tracking-[0.22em] text-white/60">
           {profile ? "Sesion activa" : "Supabase Auth"}
         </p>
@@ -102,7 +102,7 @@ export function AuthCard({ profile, onSignedIn, onSignedOut }: AuthCardProps) {
           <>
             <p className="mt-2 font-semibold">{profile.fullName}</p>
             <p className="mt-1 text-sm text-white/70">
-              {profile.email ?? "Sin correo"} · {profile.branchName}
+              {profile.email ?? "Sin correo"} | {profile.branchName}
             </p>
             <p className="mt-3 text-sm leading-6 text-white/80">
               {activeCopy.summary}
@@ -118,32 +118,22 @@ export function AuthCard({ profile, onSignedIn, onSignedOut }: AuthCardProps) {
         ) : (
           <>
             <p className="mt-2 text-sm leading-6 text-white/80">
-              Ingresa con el correo y la clave del usuario que creaste en Supabase Auth.
+              Ingresa con el correo y la clave del usuario creado en Supabase.
             </p>
             <div className="mt-4 grid gap-3">
-              <label className="grid gap-2">
-                <span className="text-xs uppercase tracking-[0.18em] text-white/60">
-                  Correo
-                </span>
-                <input
-                  value={email}
-                  onChange={(event) => setEmail(event.target.value)}
-                  className="rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-white placeholder:text-white/40"
-                  placeholder="asesor@clinica.com"
-                />
-              </label>
-              <label className="grid gap-2">
-                <span className="text-xs uppercase tracking-[0.18em] text-white/60">
-                  Contrasena
-                </span>
-                <input
-                  type="password"
-                  value={password}
-                  onChange={(event) => setPassword(event.target.value)}
-                  className="rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-white placeholder:text-white/40"
-                  placeholder="••••••••"
-                />
-              </label>
+              <AuthField
+                label="Correo"
+                value={email}
+                onChange={setEmail}
+                placeholder="asesor@clinica.com"
+              />
+              <AuthField
+                label="Contrasena"
+                value={password}
+                onChange={setPassword}
+                placeholder="********"
+                type="password"
+              />
             </div>
             {error ? <p className="mt-3 text-sm text-[#ffb3b3]">{error}</p> : null}
             <button
@@ -161,14 +151,41 @@ export function AuthCard({ profile, onSignedIn, onSignedOut }: AuthCardProps) {
       <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
         <MiniNote
           label="Asesor"
-          text="Nueva cotizacion, historial propio, fotos, observaciones, PDF y seguimiento."
+          text="Nueva cotizacion, historial rapido, servicios adicionales y cierre comercial."
         />
         <MiniNote
           label="Gerente"
-          text="Dashboard consolidado, cotizaciones por sede, top asesores y embudo comercial."
+          text="Dashboard consolidado, desempeno por asesor y actividad reciente."
         />
       </div>
     </aside>
+  );
+}
+
+function AuthField({
+  label,
+  value,
+  onChange,
+  placeholder,
+  type = "text",
+}: {
+  label: string;
+  value: string;
+  onChange: (value: string) => void;
+  placeholder: string;
+  type?: "text" | "password";
+}) {
+  return (
+    <label className="grid gap-2">
+      <span className="text-xs uppercase tracking-[0.18em] text-white/60">{label}</span>
+      <input
+        type={type}
+        value={value}
+        onChange={(event) => onChange(event.target.value)}
+        className="rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-white placeholder:text-white/40"
+        placeholder={placeholder}
+      />
+    </label>
   );
 }
 

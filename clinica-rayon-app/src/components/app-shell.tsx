@@ -24,7 +24,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             <div className="grid gap-3 rounded-[24px] bg-[color:var(--surface-strong)] p-4 sm:grid-cols-3">
               <StatChip label="Modo" value="Tablet primero" />
               <StatChip label="Roles" value="Asesor / Gerente" />
-              <StatChip label="MVP" value="Listo para conectar BD" />
+              <StatChip label="Estado" value="Supabase activo" />
             </div>
           </div>
         </div>

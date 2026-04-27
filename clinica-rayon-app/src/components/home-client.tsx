@@ -1,12 +1,10 @@
 "use client";
 
-import { useMemo } from "react";
 import { useRouter } from "next/navigation";
 import { AppShell } from "@/components/app-shell";
 import { AuthCard } from "@/components/auth-card";
 import { ManagerDashboard } from "@/components/manager-dashboard";
 import { QuoteForm } from "@/components/quote-form";
-import { defaultQuote } from "@/lib/demo-data";
 import type { QuoteRecord, UserProfile } from "@/lib/types";
 
 export function HomeClient({
@@ -17,9 +15,7 @@ export function HomeClient({
   initialQuotes: QuoteRecord[];
 }) {
   const router = useRouter();
-  const profile: UserProfile | null = initialProfile;
-
-  const latestQuote = useMemo(() => initialQuotes[0] ?? defaultQuote, [initialQuotes]);
+  const profile = initialProfile;
 
   return (
     <AppShell>
@@ -27,28 +23,30 @@ export function HomeClient({
         <AuthCard
           profile={profile}
           onSignedIn={() => router.refresh()}
-          onSignedOut={() => {
-            router.refresh();
-          }}
+          onSignedOut={() => router.refresh()}
         />
 
         {!profile ? (
-          <div className="panel rounded-[28px] p-8 sm:p-10">
+          <div className="panel rounded-[30px] p-8 sm:p-10">
             <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[color:var(--muted)]">
               Acceso requerido
             </p>
             <h2 className="section-title mt-3 text-3xl font-bold">
-              Inicia sesion para ver tus cotizaciones
+              Inicia sesion para continuar
             </h2>
             <p className="mt-3 max-w-2xl text-sm leading-7 text-[color:var(--muted)]">
-              Cuando entres con un usuario real de Supabase, la pantalla carga tu rol
-              automaticamente desde la tabla `profiles` y aplica los permisos de la base.
+              El sistema toma tu rol desde la tabla `profiles` y te muestra el modulo
+              correspondiente.
             </p>
           </div>
         ) : profile.role === "gerente" ? (
           <ManagerDashboard quotes={initialQuotes} />
         ) : (
-          <QuoteForm initialQuote={latestQuote} profile={profile} />
+          <QuoteForm
+            key={profile.id}
+            profile={profile}
+            recentQuotes={initialQuotes}
+          />
         )}
       </section>
     </AppShell>
