@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f7efe3;
+  --foreground: #20150d;
+  --surface: #fffaf3;
+  --surface-strong: #fff3df;
+  --card-border: rgba(92, 60, 32, 0.12);
+  --muted: #6d5748;
+  --brand: #b7791f;
+  --brand-deep: #7c4a10;
+  --brand-soft: #f4d7a3;
+  --success: #1d6b46;
+  --danger: #9f2f2f;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: "Segoe UI", "Trebuchet MS", sans-serif;
+  --font-mono: "Bahnschrift", "Arial Narrow", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background:
+    radial-gradient(circle at top right, rgba(244, 215, 163, 0.7), transparent 32%),
+    linear-gradient(180deg, #f7efe3 0%, #f1e4d1 100%);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: "Segoe UI", "Trebuchet MS", sans-serif;
+}
+
+::selection {
+  background: rgba(183, 121, 31, 0.2);
+}
+
+input,
+select,
+textarea {
+  outline: none;
+}
+
+.panel {
+  background: color-mix(in srgb, var(--surface) 92%, white 8%);
+  border: 1px solid var(--card-border);
+  box-shadow: 0 20px 50px rgba(72, 42, 15, 0.08);
+}
+
+.section-title {
+  font-family: "Bahnschrift", "Arial Narrow", sans-serif;
+  letter-spacing: -0.03em;
+}
+
+.fine-grid {
+  background-image:
+    linear-gradient(rgba(124, 74, 16, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(124, 74, 16, 0.07) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
