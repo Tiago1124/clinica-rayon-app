@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import { useRouter } from "next/navigation";
 import { AppShell } from "@/components/app-shell";
 import { AuthCard } from "@/components/auth-card";
@@ -17,7 +17,7 @@ export function HomeClient({
   initialQuotes: QuoteRecord[];
 }) {
   const router = useRouter();
-  const [profile, setProfile] = useState<UserProfile | null>(initialProfile);
+  const profile: UserProfile | null = initialProfile;
 
   const latestQuote = useMemo(() => initialQuotes[0] ?? defaultQuote, [initialQuotes]);
 
@@ -28,7 +28,6 @@ export function HomeClient({
           profile={profile}
           onSignedIn={() => router.refresh()}
           onSignedOut={() => {
-            setProfile(null);
             router.refresh();
           }}
         />
